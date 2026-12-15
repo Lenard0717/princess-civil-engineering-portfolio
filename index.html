@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal portfolio for an aspiring civil engineer.">
+  <title>Civil Engineering Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="photo-viewer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="home">
+    <div class="topbar container">
+      <a class="brand" href="index.html">Princess Marlhen C. Solmoro <span class="brand-label"> / PORTFOLIO</span></a>
+      <a class="top-contact" href="contact.html">Let's connect</a>
+    </div>
+    <nav class="container" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="interests.html">Interests</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="home-content" tabindex="-1">
+    <div class="container intro">
+      <div class="hero-copy">
+        <p class="eyebrow">CIVIL ENGINEERING STUDENT</p>
+        <h1>Hi, I'm <span id="hero-name">Princess Marlhen C. Solmoro</span><br>Building my future,<br>one idea at a time.</h1>
+        <p class="tagline">Future Civil Engineer | Building a Better Tomorrow</p>
+        <p class="hero-description">Welcome to my portfolio. Explore my academic journey, engineering interests, and the work that shapes my aspirations.</p>
+        <div class="hero-actions"><a class="button" href="projects.html">Explore my work</a><a class="button button-light" href="about.html">About me</a></div>
+      </div>
+      <div class="hero-art">
+        <a class="photo-frame" href="assets/Princess.png">
+          <img class="professional-photo" id="portrait" src="assets/Princess.png" alt="Portrait of Princess Marlhen C. Solmoro" width="944" height="950">
+        </a>
+        <div class="photo-caption"><div><strong>Aspiring Civil Engineer</strong><span>Learning today. Building tomorrow.</span></div></div>
+      </div>
+    </div>
+    <div class="hero-bottom container"><span>DESIGNED WITH PURPOSE</span><span>Curiosity &nbsp; / &nbsp; Responsibility &nbsp; / &nbsp; Growth</span></div>
+  </main>
+
+  <footer class="container"><p>&copy; 2026 Princess. Civil Engineering Portfolio.</p></footer>
+  <script>
+    // Redirect bookmarks from before the sections became separate pages.
+    function redirectSectionLink() {
+      const section = window.location.hash.slice(1);
+      const page = Array.from(document.querySelectorAll('nav a')).find(
+        link => link.getAttribute('href') === `${section}.html`
+      );
+      if (page) window.location.replace(page.href);
+    }
+
+    window.addEventListener('hashchange', redirectSectionLink);
+    redirectSectionLink();
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const name = document.querySelector('#hero-name');
+      const fullName = name.textContent;
+      const heading = name.closest('h1');
+      heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' '));
+
+      const typed = document.createElement('span');
+      typed.className = 'typing-text';
+      const remainder = document.createElement('span');
+      remainder.className = 'typing-remainder';
+      remainder.textContent = fullName;
+      name.replaceChildren(typed, remainder);
+
+      let charactersTyped = 0;
+      function typeNextCharacter() {
+        charactersTyped += 1;
+        if (charactersTyped === fullName.length) {
+          name.textContent = fullName;
+          heading.removeAttribute('aria-label');
+          return;
+        }
+
+        typed.textContent = fullName.slice(0, charactersTyped);
+        remainder.textContent = fullName.slice(charactersTyped);
+        window.setTimeout(typeNextCharacter, 60);
+      }
+
+      window.setTimeout(typeNextCharacter, 120);
+    }
+  </script>
+</body>
+</html>
+
+
+
